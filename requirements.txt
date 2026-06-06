@@ -1,0 +1,6 @@
+python-dotenv
+requests
+streamlit
+chromadb
+rank_bm25
+docling

@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+  private-doc-rag:
+    image: python:3.12-slim
+    working_dir: /workspace
+    volumes:
+      - ./:/workspace
+    ports:
+      - '8501:8501'
+    environment:
+      - API_URL
+      - API_KEY
+      - VECTOR_DB_PATH=/workspace/db/chroma
+    command: bash -lc "pip install -r requirements.txt && streamlit run src/app.py --server.port 8501 --server.address 0.0.0.0"
